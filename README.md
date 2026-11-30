@@ -4,15 +4,13 @@ A clean, professional, recruiter-friendly portfolio website built with **pure HT
 
 ## ✨ Features
 
-- **Detector-viewport hero**: drifting oriented bounding boxes on a canvas, and the visitor's cursor gets its own detection box (paused off-screen, static with reduced motion)
-- Section order: About → Experience → Work → Research → Skills → Contact
-- **Experience timeline** as keyboard-accessible tabs (arrow keys, Home/End)
-- **Selected work**: three flagship case studies shown large, plus a filterable, searchable grid
-- **Project case-study dialog** with image gallery, full-screen lightbox and previous/next project
-- **Research**: filter papers by status, one-click "Copy citation"
-- **Skills**: click a tool to see which projects and roles used it
-- **Command palette**: press Ctrl K / ⌘K (or /) to jump to sections, projects, papers and actions
-- Light / dark theme (persisted), scroll progress bar, active-section nav, fully responsive
+- **Interactive terminal hero**: visitors can type `help`, `whoami`, `projects`, `open 3`, `metrics`, `papers`, `experience`, `skills`, `contact`, `resume`, `theme`, `clear` (history with ↑/↓, Tab completion). Plays a short intro until someone types.
+- **Reactive dot-grid background**: dots light up and move aside around the cursor, with data packets running along the grid.
+- **Design**: dark-first blue-black theme, electric blue for interaction, signal orange for numbers. Geist + Geist Mono. Wide 1360px layout with bento grids.
+- **About bento**: photo, statement, current role, education, clickable focus areas, scrolling tool strip, live IST clock in the hero
+- **Full-screen case studies**: Problem → Approach → Results → Gallery → Built with, sticky contents, reading progress, ← / → between projects
+- Experience tabs, searchable/filterable projects, papers with "Copy citation", skills → "where I used it", Ctrl K / ⌘K command palette
+- Light / dark theme with a circular reveal; fully responsive; respects `prefers-reduced-motion`
 
 ---
 
@@ -61,7 +59,7 @@ All content lives in the **data arrays at the top of `script.js`**:
 
 | Array | What it controls |
 |---|---|
-| `PROJECTS` | Project cards, modal details, metrics, tech stack |
+| `PROJECTS` | Cards and case studies: `description`, `problem`, `approach` steps, `longDescription`, `highlights`, `metrics`, `techStack` |
 | `PUBLICATIONS` | Research paper citations |
 | `AWARDS` | Achievement cards |
 | `SKILLS` | Skill badge groups |
@@ -110,4 +108,4 @@ Place your resume PDF at **`resume.pdf`** in the root. The "Download Résumé" b
 - **CSS** — custom properties (CSS vars), dark mode, responsive grid
 - **Vanilla JavaScript** — dynamic rendering, modal system, filters
 - Inline SVG icon sprite
-- **Google Fonts**: Bricolage Grotesque, Instrument Sans, DM Mono
+- **Google Fonts**: Geist, Geist Mono

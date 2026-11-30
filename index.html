@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanish Jain · Machine learning engineer, computer vision</title>
-  <meta name="description" content="Tanish Jain builds computer-vision models and practical AI software: oriented ship detection, 3D medical segmentation, multimodal data-quality pipelines and local-first LLM tools." />
-  <meta name="theme-color" content="#EEF2F5" />
-  <meta property="og:title" content="Tanish Jain · Machine learning engineer, computer vision" />
-  <meta property="og:description" content="Robust detection in satellite imagery, 3D CT segmentation, multimodal quality checks and local-first AI tools." />
+  <title>Tanish Jain · Machine learning engineer</title>
+  <meta name="description" content="Tanish Jain is a machine learning engineer working across computer vision, multimodal models and LLM systems: published research, industry work at Samsung R&D, and local-first AI tools." />
+  <meta name="theme-color" content="#0A0E14" />
+  <meta property="og:title" content="Tanish Jain · Machine learning engineer" />
+  <meta property="og:description" content="Computer vision, multimodal models and LLM systems. Published at IEEE and Springer; previously at Samsung R&D." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="public/projects/ship-detection/6a13d38d-be4a-44ed-9300-bbebaefc3a5d.png" />
 
@@ -15,9 +15,9 @@
     (function () {
       try {
         var saved = localStorage.getItem('theme');
-        var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = saved || system;
+        document.documentElement.dataset.theme = saved || 'dark';
       } catch (e) {}
+      document.documentElement.classList.add('js');
     })();
   </script>
 
@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="public/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
 
@@ -47,6 +47,11 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" /></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5 12 15l5-4.5M4 20h16" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z" /><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6" /></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M12 15h5" /></symbol>
   </svg>
 
   <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +60,7 @@
   <header class="site-head" id="site-head">
     <div class="head-inner">
       <a class="wordmark" href="#top" aria-label="Tanish Jain, back to top">
-        <span class="wordmark-box" aria-hidden="true"></span>Tanish Jain
+        <span class="wordmark-mark" aria-hidden="true">tj</span><span class="wordmark-name">Tanish Jain</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Sections">
@@ -70,14 +75,14 @@
       <div class="head-actions">
         <button class="kbd-btn" id="palette-open" type="button" aria-label="Open quick search">
           <svg class="icon"><use href="#i-search" /></svg>
-          <span class="kbd-label">Jump to</span>
+          <span class="kbd-label">Search</span>
           <kbd id="kbd-hint">Ctrl K</kbd>
         </button>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
           <svg class="icon icon-sun"><use href="#i-sun" /></svg>
           <svg class="icon icon-moon"><use href="#i-moon" /></svg>
         </button>
-        <a class="btn btn-ink btn-sm head-resume" href="resume.pdf" download>
+        <a class="btn btn-primary btn-sm head-resume" href="resume.pdf" download>
           <svg class="icon"><use href="#i-download" /></svg><span>Résumé</span>
         </a>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
@@ -89,98 +94,117 @@
 
   <main id="main">
 
-    <!-- HERO: the page is a detector viewport -->
+    <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-name">
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <canvas class="grid-canvas" id="grid-canvas" aria-hidden="true"></canvas>
 
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="hero-status"><span class="pulse" aria-hidden="true"></span>Open to full-time ML engineering and research roles</p>
+          <p class="hero-status"><span class="live" aria-hidden="true"></span>Open to full-time ML engineering and research roles</p>
 
-          <h1 class="hero-name" id="hero-name">
-            <span class="line"><span>Tanish</span></span>
-            <span class="line"><span>Jain</span></span>
+          <h1 class="hero-name" id="hero-name" aria-label="Tanish Jain">
+            <span class="scramble" data-text="Tanish" aria-hidden="true">Tanish</span>
+            <span class="scramble" data-text="Jain" aria-hidden="true">Jain</span>
           </h1>
 
-          <p class="hero-lede">
-            I build models that see in bad conditions — ships through fog and sea clutter, tumours in CT volumes,
-            missing bolts on a real assembly — and the software that makes them useful.
-          </p>
+          <p class="hero-role">Machine learning engineer — computer vision, multimodal models and LLM systems.</p>
 
-          <p class="hero-rotator" aria-live="off">
-            Currently working on <span class="rotator" id="rotator">oriented object detection</span>
+          <p class="hero-lede">
+            I've published detection and segmentation research at IEEE and Springer, built a multimodal
+            data-quality pipeline at Samsung R&amp;D, and I ship local-first AI tools. I care about models that
+            hold up outside the demo.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-ink" href="#work"><span>See selected work</span></a>
-            <a class="btn btn-line" href="mailto:tanish.jain140301@gmail.com"><svg class="icon"><use href="#i-mail" /></svg><span>Email me</span></a>
+            <a class="btn btn-primary" href="#work"><span>View my work</span><svg class="icon"><use href="#i-arrow" /></svg></a>
+            <a class="btn btn-ghost" href="#contact"><span>Get in touch</span></a>
           </div>
+
+          <ul class="hero-links">
+            <li><a href="https://github.com/tanish1403" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon"><use href="#i-github" /></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/tanish-jain-72332a1b2/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin" /></svg></a></li>
+            <li><a href="mailto:tanish.jain140301@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail" /></svg></a></li>
+            <li class="hero-where"><svg class="icon"><use href="#i-pin" /></svg>India · <span id="clock">--:--</span> IST</li>
+          </ul>
         </div>
 
-        <figure class="portrait" id="portrait">
-          <div class="portrait-frame">
-            <img src="public/profile.jpg" alt="Portrait of Tanish Jain" width="1024" height="1023" fetchpriority="high" />
-            <span class="det det-face" aria-hidden="true"><span class="det-tag">person 0.99</span></span>
+        <!-- interactive terminal -->
+        <div class="term" id="term" aria-label="Interactive terminal. Type help to see commands.">
+          <div class="term-bar">
+            <span class="term-title"><svg class="icon"><use href="#i-term" /></svg>tanish@portfolio: ~</span>
+            <span class="term-hint">type <b>help</b></span>
           </div>
-          <figcaption>M.Tech, Signal &amp; Image Processing, NIT Rourkela</figcaption>
-        </figure>
+          <div class="term-body" id="term-body" role="log" aria-live="polite"></div>
+          <form class="term-input" id="term-form" autocomplete="off">
+            <label for="term-in" class="term-prompt"><span class="u">tanish</span>@portfolio <span class="p">~ $</span></label>
+            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+          </form>
+          <div class="term-chips" id="term-chips" aria-label="Suggested commands">
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="metrics">metrics</button>
+            <button type="button" data-cmd="papers">papers</button>
+            <button type="button" data-cmd="contact">contact</button>
+          </div>
+        </div>
       </div>
 
       <div class="wrap">
-        <dl class="proof" aria-label="Highlights">
-          <div><dt>Papers</dt><dd><span data-count="5">5</span> <small>IEEE &amp; Springer</small></dd></div>
-          <div><dt>Industry</dt><dd>Samsung R&amp;D <small>Bangalore, 2026</small></dd></div>
-          <div><dt>Best ship-detection AP@0.5</dt><dd><span data-count="0.790" data-decimals="3">0.790</span> <small>GFCR-Net on SCCOS</small></dd></div>
-          <div><dt>Projects</dt><dd><span data-count="12">12</span> <small>vision, GenAI, tools</small></dd></div>
+        <dl class="stats" aria-label="Highlights">
+          <div><dt>Peer-reviewed papers</dt><dd><span data-count="5">5</span></dd><p>IEEE GRSL, IEEE SPACE, NCC, Springer CVIP</p></div>
+          <div><dt>Ship detection AP@0.5</dt><dd><span data-count="0.790" data-decimals="3">0.790</span></dd><p>GFCR-Net on SCCOS, vs 0.690 for R3Det</p></div>
+          <div><dt>Liver segmentation Dice</dt><dd><span data-count="0.92" data-decimals="2">0.92</span></dd><p>3D CT volumes, LiTS 2017</p></div>
+          <div><dt>Projects shipped</dt><dd><span data-count="12">12</span></dd><p>Vision, medical, GenAI and systems</p></div>
         </dl>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- ABOUT (bento) -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-reveal>
           <h2 class="sec-title" id="about-title">About</h2>
-          <p class="sec-note">A research-led engineer working across visual perception and applied AI software.</p>
+          <p class="sec-note">A research-led engineer who takes models from paper to product.</p>
         </header>
 
-        <div class="about-grid">
-          <div class="about-copy">
+        <div class="bento" data-reveal-group>
+          <figure class="tile tile-photo">
+            <img src="public/profile.jpg" alt="Portrait of Tanish Jain" width="1024" height="1023" loading="lazy" />
+            <figcaption><b>Tanish Jain</b><span>M.Tech, NIT Rourkela</span></figcaption>
+          </figure>
+
+          <div class="tile tile-lead">
             <p class="lead">I take models past the experiment: design them, measure them honestly, and build the tools around them so other people can use the result.</p>
-            <p>I'm finishing an M.Tech in Signal and Image Processing at NIT Rourkela, after a B.Tech in Electronics and Communication from Assam University. At Samsung R&amp;D Institute India I built an MLLM-powered quality-check pipeline for synthetic training data, scoring each sample with OCR, image features and vision-language embeddings.</p>
-            <p>My research is robust detection in difficult remote-sensing imagery — GeoStatNet and GFCR-Net for small, oriented ships — plus 3D liver and tumour segmentation. Outside research I build local-first tools like Priorscope, Hearthforge and EdgePilot.</p>
+            <p>My research is robust detection in difficult remote-sensing imagery — GeoStatNet and GFCR-Net for small, rotated ships — plus 3D liver and tumour segmentation. At Samsung R&amp;D I scored synthetic training data with OCR, image features and vision-language embeddings. Outside research I build local-first tools like Priorscope, Hearthforge and EdgePilot.</p>
           </div>
 
-          <ul class="focus" aria-label="Areas of focus">
-            <li>
-              <button type="button" class="focus-item" data-goto-filter="CV &amp; Detection">
-                <span class="focus-k">Perception research</span>
-                <span class="focus-d">Oriented and tiny-object detection in satellite and thermal imagery.</span>
-                <span class="focus-n" data-focus-count="CV &amp; Detection"></span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="focus-item" data-goto-filter="Medical Imaging">
-                <span class="focus-k">Medical imaging</span>
-                <span class="focus-d">Volumetric CT segmentation and clinical prediction.</span>
-                <span class="focus-n" data-focus-count="Medical Imaging"></span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="focus-item" data-goto-filter="GenAI &amp; NLP">
-                <span class="focus-k">Multimodal &amp; LLM systems</span>
-                <span class="focus-d">Data-quality scoring, RAG, evidence-checked LLM output.</span>
-                <span class="focus-n" data-focus-count="GenAI &amp; NLP"></span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="focus-item" data-goto-filter="Tools &amp; Systems">
-                <span class="focus-k">Local-first tools</span>
-                <span class="focus-d">On-device inference, benchmarking and reviewable coding agents.</span>
-                <span class="focus-n" data-focus-count="Tools &amp; Systems"></span>
-              </button>
-            </li>
-          </ul>
+          <div class="tile tile-fact">
+            <svg class="icon tile-ic"><use href="#i-case" /></svg>
+            <p class="tile-k">Most recent role</p>
+            <p class="tile-v">Developer Intern, Samsung R&amp;D Institute India</p>
+            <p class="tile-s">Platform Intelligence · Jan to Jul 2026</p>
+          </div>
+
+          <div class="tile tile-fact">
+            <svg class="icon tile-ic"><use href="#i-cap" /></svg>
+            <p class="tile-k">Education</p>
+            <p class="tile-v">M.Tech, Signal &amp; Image Processing</p>
+            <p class="tile-s">NIT Rourkela · B.Tech ECE, Assam University</p>
+          </div>
+
+          <div class="tile tile-focus">
+            <p class="tile-k">What I work on <span>Click one to see the projects</span></p>
+            <ul class="focus">
+              <li><button type="button" data-goto-filter="CV &amp; Detection"><b>Perception research</b><span>Oriented and tiny-object detection in satellite and thermal imagery</span><em data-focus-count="CV &amp; Detection"></em></button></li>
+              <li><button type="button" data-goto-filter="Medical Imaging"><b>Medical imaging</b><span>Volumetric CT segmentation and clinical prediction</span><em data-focus-count="Medical Imaging"></em></button></li>
+              <li><button type="button" data-goto-filter="GenAI &amp; NLP"><b>Multimodal &amp; LLM systems</b><span>Data-quality scoring, RAG and evidence-checked LLM output</span><em data-focus-count="GenAI &amp; NLP"></em></button></li>
+              <li><button type="button" data-goto-filter="Tools &amp; Systems"><b>Local-first tools</b><span>On-device inference, benchmarking and reviewable coding agents</span><em data-focus-count="Tools &amp; Systems"></em></button></li>
+            </ul>
+          </div>
+
+          <div class="tile tile-marquee" aria-label="Tools I use">
+            <div class="marquee" id="marquee"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -188,12 +212,11 @@
     <!-- EXPERIENCE -->
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-reveal>
           <h2 class="sec-title" id="experience-title">Experience</h2>
           <p class="sec-note">Industry, research and freelance work, 2023 to 2026.</p>
         </header>
-
-        <div class="xp">
+        <div class="xp" data-reveal>
           <div class="xp-tabs" role="tablist" aria-label="Roles" id="xp-tabs"></div>
           <div class="xp-panel" id="xp-panel" role="tabpanel" tabindex="0"></div>
         </div>
@@ -203,12 +226,12 @@
     <!-- WORK -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-reveal>
           <h2 class="sec-title" id="work-title">Selected work</h2>
-          <p class="sec-note">Three flagship projects in depth, then everything else.</p>
+          <p class="sec-note">Open any project for the full case study: problem, approach, results.</p>
         </header>
 
-        <div class="featured" id="featured"></div>
+        <div class="feat-grid" id="featured"></div>
 
         <div class="more">
           <div class="more-bar">
@@ -227,111 +250,127 @@
     </section>
 
     <!-- RESEARCH -->
-    <section class="section band" id="research" aria-labelledby="research-title">
+    <section class="section" id="research" aria-labelledby="research-title">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-reveal>
           <h2 class="sec-title" id="research-title">Research</h2>
           <p class="sec-note">Robust visual perception, medical imaging and efficient deep learning.</p>
         </header>
-
-        <div class="filters filters-band" id="paper-filters" role="group" aria-label="Filter papers"></div>
-        <ol class="papers" id="papers"></ol>
-
-        <h3 class="subhead">Recognition</h3>
-        <ul class="awards" id="awards"></ul>
+        <div class="research-grid">
+          <div>
+            <div class="filters" id="paper-filters" role="group" aria-label="Filter papers"></div>
+            <ol class="papers" id="papers" data-reveal-group></ol>
+          </div>
+          <aside class="awards-col">
+            <h3 class="subhead">Recognition</h3>
+            <ul class="awards" id="awards" data-reveal-group></ul>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
-        <header class="sec-head">
+        <header class="sec-head" data-reveal>
           <h2 class="sec-title" id="skills-title">Skills</h2>
-          <p class="sec-note">Pick a tool to see where I've used it.</p>
+          <p class="sec-note">Pick any tool to see the projects and roles where I used it.</p>
         </header>
-
-        <div class="skills-grid">
+        <div class="skills-grid" data-reveal>
           <div class="skills" id="skill-groups"></div>
           <aside class="usage" id="usage" aria-live="polite">
-            <p class="usage-empty">Select a tool and the projects and roles that use it appear here.</p>
+            <p class="usage-empty"><svg class="icon"><use href="#i-term" /></svg>Select a tool and the projects and roles that use it appear here.</p>
           </aside>
         </div>
-
         <h3 class="subhead">Certifications</h3>
         <ul class="certs" id="certs"></ul>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section band contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-grid">
-        <div>
-          <h2 class="contact-title" id="contact-title">Working on perception or applied AI? Let's talk.</h2>
-          <p class="contact-lede">Full-time roles, research collaboration, or a question about one of the papers — the inbox is open.</p>
-        </div>
-
-        <div class="contact-body">
-          <div class="mailbox">
-            <a class="mailbox-addr" href="mailto:tanish.jain140301@gmail.com">tanish.jain140301@gmail.com</a>
-            <button class="btn btn-paper btn-sm" type="button" id="copy-email" data-copy="tanish.jain140301@gmail.com">
-              <svg class="icon copy-icon"><use href="#i-copy" /></svg>
-              <svg class="icon check-icon"><use href="#i-check" /></svg>
-              <span class="copy-label">Copy</span>
-            </button>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel" data-reveal-group>
+          <div>
+            <h2 class="contact-title" id="contact-title">Let's build something that works outside the demo.</h2>
+            <p class="contact-lede">Full-time roles, research collaboration, or a question about one of the papers — the inbox is open.</p>
           </div>
-          <ul class="contact-links">
-            <li><a href="https://github.com/tanish1403" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg><span>GitHub</span><em>tanish1403</em></a></li>
-            <li><a href="https://www.linkedin.com/in/tanish-jain-72332a1b2/" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-linkedin" /></svg><span>LinkedIn</span><em>tanish-jain</em></a></li>
-            <li><a href="resume.pdf" download><svg class="icon"><use href="#i-download" /></svg><span>Résumé</span><em>PDF</em></a></li>
-          </ul>
+          <div class="contact-body">
+            <div class="mailbox">
+              <span class="mailbox-k">$ mail</span>
+              <a class="mailbox-addr" href="mailto:tanish.jain140301@gmail.com">tanish.jain140301@gmail.com</a>
+              <button class="btn btn-primary btn-sm" type="button" id="copy-email" data-copy="tanish.jain140301@gmail.com">
+                <svg class="icon copy-icon"><use href="#i-copy" /></svg>
+                <svg class="icon check-icon"><use href="#i-check" /></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <ul class="contact-links">
+              <li><a href="https://github.com/tanish1403" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github" /></svg><span>GitHub</span><em>tanish1403</em><svg class="icon ext"><use href="#i-arrow-ne" /></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/tanish-jain-72332a1b2/" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-linkedin" /></svg><span>LinkedIn</span><em>tanish-jain</em><svg class="icon ext"><use href="#i-arrow-ne" /></svg></a></li>
+              <li><a href="resume.pdf" download><svg class="icon"><use href="#i-download" /></svg><span>Résumé</span><em>PDF</em><svg class="icon ext"><use href="#i-arrow-ne" /></svg></a></li>
+            </ul>
+          </div>
         </div>
+        <footer class="site-foot">
+          <span>© <span id="year">2026</span> Tanish Jain</span>
+          <span>Hanumangarh, Rajasthan, India</span>
+          <span>Hand-written HTML, CSS and JavaScript</span>
+        </footer>
       </div>
-
-      <footer class="wrap site-foot-wrap"><div class="site-foot">
-        <span>© <span id="year">2026</span> Tanish Jain</span>
-        <span>Hanumangarh, Rajasthan (IST)</span>
-        <span>Hand-written HTML, CSS and JavaScript</span>
-      </div></footer>
     </section>
   </main>
 
-  <!-- PROJECT DIALOG -->
-  <div class="dialog" id="project-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-hidden="true">
-    <div class="dialog-scrim" data-close></div>
-    <div class="dialog-card">
-      <div class="dialog-bar">
-        <button class="icon-btn" type="button" id="proj-prev" aria-label="Previous project"><svg class="icon"><use href="#i-left" /></svg></button>
-        <span class="dialog-index" id="dialog-index"></span>
-        <button class="icon-btn" type="button" id="proj-next" aria-label="Next project"><svg class="icon"><use href="#i-right" /></svg></button>
-        <button class="icon-btn dialog-close" type="button" data-close aria-label="Close project"><svg class="icon"><use href="#i-close" /></svg></button>
+  <!-- CASE STUDY -->
+  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" aria-hidden="true">
+    <div class="case-scroll" id="case-scroll">
+      <div class="case-bar">
+        <button class="icon-btn" type="button" id="case-close" aria-label="Close case study"><svg class="icon"><use href="#i-close" /></svg></button>
+        <span class="case-index" id="case-index"></span>
+        <span class="case-bar-title" id="case-bar-title" aria-hidden="true"></span>
+        <div class="case-nav">
+          <button class="icon-btn" type="button" id="case-prev" aria-label="Previous project"><svg class="icon"><use href="#i-left" /></svg></button>
+          <button class="icon-btn" type="button" id="case-next" aria-label="Next project"><svg class="icon"><use href="#i-right" /></svg></button>
+        </div>
+        <span class="case-progress" id="case-progress" aria-hidden="true"></span>
       </div>
 
-      <div class="dialog-layout">
-        <div class="dialog-media" id="dialog-media">
-          <div class="stage">
-            <img id="stage-img" src="" alt="" />
-            <button class="stage-btn prev" type="button" id="stage-prev" aria-label="Previous image"><svg class="icon"><use href="#i-left" /></svg></button>
-            <button class="stage-btn next" type="button" id="stage-next" aria-label="Next image"><svg class="icon"><use href="#i-right" /></svg></button>
-            <div class="stage-bar">
-              <span class="stage-count"><b id="stage-now">1</b> of <span id="stage-total">1</span></span>
-              <button class="stage-expand" type="button" id="stage-expand"><svg class="icon"><use href="#i-expand" /></svg><span>Full screen</span></button>
-            </div>
-          </div>
-          <div class="thumbs" id="stage-thumbs"></div>
+      <header class="case-hero">
+        <div class="case-hero-inner">
+          <p class="case-meta" id="case-meta"></p>
+          <h2 class="case-title" id="case-title"></h2>
+          <p class="case-summary" id="case-summary"></p>
+          <div class="case-actions" id="case-actions"></div>
         </div>
+        <dl class="case-metrics" id="case-metrics"></dl>
+      </header>
 
-        <div class="dialog-body">
-          <p class="dialog-meta" id="dialog-meta"></p>
-          <h2 class="dialog-title" id="dialog-title"></h2>
-          <dl class="metrics" id="dialog-metrics"></dl>
-          <p class="dialog-desc" id="dialog-desc"></p>
-          <div class="dialog-foot" id="dialog-foot"></div>
-          <h3 class="dialog-h">Highlights</h3>
-          <ul class="checks" id="dialog-highlights"></ul>
-          <h3 class="dialog-h">Built with</h3>
-          <ul class="tags" id="dialog-stack"></ul>
+      <button class="case-cover" type="button" id="case-cover" aria-label="View image full screen">
+        <img id="case-cover-img" src="" alt="" />
+      </button>
+
+      <div class="case-grid">
+        <nav class="case-toc" aria-label="Case study sections" id="case-toc">
+          <a href="#cs-problem">Problem</a>
+          <a href="#cs-approach">Approach</a>
+          <a href="#cs-results">Results</a>
+          <a href="#cs-gallery" id="toc-gallery">Gallery</a>
+          <a href="#cs-stack">Built with</a>
+        </nav>
+        <div class="case-content">
+          <section id="cs-problem" class="cs"><h3>The problem</h3><p class="cs-lead" id="cs-problem-text"></p></section>
+          <section id="cs-approach" class="cs"><h3>Approach</h3><ol class="steps" id="cs-steps"></ol></section>
+          <section id="cs-results" class="cs"><h3>Results</h3><ul class="checks" id="cs-results-list"></ul><p class="cs-detail" id="cs-detail"></p></section>
+          <section id="cs-gallery" class="cs"><h3>Gallery</h3><div class="gallery" id="cs-gallery-grid"></div></section>
+          <section id="cs-stack" class="cs"><h3>Built with</h3><ul class="tags" id="cs-stack-list"></ul></section>
         </div>
       </div>
+
+      <button class="case-next" type="button" id="case-next-card">
+        <span class="case-next-k">Next case study</span>
+        <span class="case-next-t" id="case-next-title"></span>
+        <svg class="icon"><use href="#i-arrow" /></svg>
+      </button>
     </div>
   </div>
 
@@ -360,8 +399,9 @@
     </div>
   </div>
 
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
