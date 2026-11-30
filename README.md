@@ -4,14 +4,15 @@ A clean, professional, recruiter-friendly portfolio website built with **pure HT
 
 ## ✨ Features
 
-- Single-page with smooth-scroll anchor navigation
-- Light / dark mode (persisted in `localStorage`)
-- Fully responsive — mobile-first
-- Fade-in-on-scroll micro-animations
-- Project detail modal with image gallery and metrics
-- Category-filtered projects and skills grid
-- Certifications section
-- All content editable in `script.js` (data arrays at the top)
+- **Detector-viewport hero**: drifting oriented bounding boxes on a canvas, and the visitor's cursor gets its own detection box (paused off-screen, static with reduced motion)
+- Section order: About → Experience → Work → Research → Skills → Contact
+- **Experience timeline** as keyboard-accessible tabs (arrow keys, Home/End)
+- **Selected work**: three flagship case studies shown large, plus a filterable, searchable grid
+- **Project case-study dialog** with image gallery, full-screen lightbox and previous/next project
+- **Research**: filter papers by status, one-click "Copy citation"
+- **Skills**: click a tool to see which projects and roles used it
+- **Command palette**: press Ctrl K / ⌘K (or /) to jump to sections, projects, papers and actions
+- Light / dark theme (persisted), scroll progress bar, active-section nav, fully responsive
 
 ---
 
@@ -65,6 +66,10 @@ All content lives in the **data arrays at the top of `script.js`**:
 | `AWARDS` | Achievement cards |
 | `SKILLS` | Skill badge groups |
 | `CERTS` | Certification cards |
+| `EXPERIENCE` | Experience timeline tabs |
+| `FEATURED` | Which 3 projects are shown large, and their lead image |
+| `NOW` | Phrases for the hero's "Currently working on" line |
+| `SKILL_ALIASES` | Extra terms used to match a skill to projects |
 
 Edit values there — no build, no JSX, changes take effect immediately on refresh.
 
@@ -104,5 +109,5 @@ Place your resume PDF at **`resume.pdf`** in the root. The "Download Résumé" b
 - **HTML5** — semantic structure, accessibility
 - **CSS** — custom properties (CSS vars), dark mode, responsive grid
 - **Vanilla JavaScript** — dynamic rendering, modal system, filters
-- **Font Awesome** — icons
-- **Google Fonts** — Inter typeface
+- Inline SVG icon sprite
+- **Google Fonts**: Bricolage Grotesque, Instrument Sans, DM Mono
