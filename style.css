@@ -288,9 +288,9 @@ main { position: relative; z-index: 1; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chip-n { font-size: 12px; opacity: .65; font-variant-numeric: tabular-nums; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; perspective: 1200px; }
-.card { transform-style: preserve-3d; }
+.card { cursor: pointer; }
 .card.is-hidden { display: none; }
-.card-btn { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; text-align: left; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease), border-color .3s, box-shadow .4s; will-change: transform; }
+.card-btn { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; text-align: left; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
 .card-btn.is-tilting { transition: border-color .3s, box-shadow .4s; }
 .card-btn:hover { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--c) 40%, transparent); }
 .card-btn::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(380px circle at var(--gx, 50%) var(--gy, 0%), color-mix(in srgb, var(--c) 10%, transparent), transparent 55%); opacity: var(--go, 0); transition: opacity .3s; }
@@ -625,3 +625,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .space-proj:hover, .space-proj:focus-visible { opacity: 1; border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }
 .contact-panel { grid-template-columns: minmax(0, 1fr); }
 .contact-title { max-width: 18ch; }
+
+/* Clicks always land on the card button, never on its picture or text. */
+.card-btn * { pointer-events: none; }
+.card-btn:active { box-shadow: 0 0 0 2px var(--c); }

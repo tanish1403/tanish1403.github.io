@@ -529,7 +529,7 @@ function renderCards() {
   for (let i = 0; mixed.length < PROJECTS.length; i++) byField.forEach((list) => list[i] && mixed.push(list[i]));
   $("#cards").innerHTML = mixed.map((p) => `
     <li class="card reveal" data-cat="${esc(p.category)}">
-      <button class="card-btn tilt" type="button" data-open="${esc(p.id)}">
+      <button class="card-btn" type="button" data-open="${esc(p.id)}">
         <span class="card-media"><img src="${esc(coverOf(p))}" alt="" loading="lazy" /></span>
         <span class="card-body">
           <span class="card-meta"><span class="card-field">${esc(fieldOf(p.category).name)}</span><span>${esc(p.year)}</span></span>
@@ -549,7 +549,11 @@ function renderCards() {
       document.startViewTransition(apply).finished.finally(() => $$("#cards .card").forEach((card) => (card.style.viewTransitionName = "")));
     } else apply();
   }));
-  $$("#cards [data-open]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.open)));
+  // One listener for the whole grid: any click inside a card opens it.
+  $("#cards").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card) openCase($("[data-open]", card).dataset.open);
+  });
 }
 
 /* ─────────────────────────────────────────────────────────────
