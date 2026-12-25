@@ -439,26 +439,25 @@ const PROJECTS = [
       "public/projects/heart-disease/output.png",
     ],
     description:
-      "Compares five classical ML models for predicting heart disease; tuned XGBoost came out best at 0.91 AUC-ROC.",
+      "Compares eight ML models for predicting heart disease; Random Forest came out best at 90.16% accuracy.",
     problem:
-      "Which classical model predicts cardiac risk best from clinical data, once each is properly tuned?",
+      "Which model predicts cardiac risk best from clinical data, once each is properly tuned?",
     approach: [
-      "Compare SVM, XGBoost, Random Forest, Logistic Regression and KNN.",
+      "Compare Random Forest, Logistic Regression, Naive Bayes, a neural network, SVM, a decision tree, XGBoost and KNN.",
       "Tune each model with GridSearchCV.",
       "Evaluate on accuracy and AUC-ROC.",
     ],
     longDescription:
-      "A comparative study of classical ML classifiers for heart disease prediction on clinical health datasets. Evaluated SVM, XGBoost, Random Forest, Logistic Regression and KNN with extensive hyperparameter tuning via GridSearchCV.",
+      "A comparative study of eight ML classifiers for heart disease prediction on clinical health datasets. Evaluated Random Forest, Logistic Regression, Naive Bayes, a neural network, SVM, a decision tree, XGBoost and KNN with extensive hyperparameter tuning via GridSearchCV.",
     tags: ["Scikit-learn", "XGBoost", "Data analysis", "Python"],
     techStack: ["Python", "Scikit-learn", "XGBoost"],
     highlights: [
-      "XGBoost best model: 87.2% accuracy, 0.91 AUC-ROC",
-      "5 classifiers benchmarked with GridSearchCV hyperparameter tuning",
+      "Random Forest best model: 90.16% accuracy",
+      "8 classifiers benchmarked with GridSearchCV hyperparameter tuning",
     ],
     metrics: [
-      { label: "Accuracy", value: "87.2%" },
-      { label: "AUC-ROC", value: "0.91" },
-      { label: "Best Model", value: "XGBoost" },
+      { label: "Accuracy", value: "90.16%" },
+      { label: "Best Model", value: "Random Forest" },
     ],
     github:
       "https://github.com/tanish1403/heart-disease-prediction-using-machine-learning",
@@ -881,8 +880,8 @@ const RESUME_PROJECTS = {
   "heart-disease": {
     stack: "Scikit-learn, XGBoost",
     bullets: [
-      "Benchmarked SVM, XGBoost, Random Forest, Logistic Regression and KNN on clinical data with GridSearchCV hyperparameter tuning.",
-      "Tuned XGBoost performed best at 87.2% accuracy and 0.91 AUC-ROC.",
+      "Benchmarked eight classifiers, including Random Forest, Logistic Regression, SVM, XGBoost and a neural network, on clinical data with GridSearchCV hyperparameter tuning.",
+      "Random Forest performed best at 90.16% accuracy.",
     ],
   },
   "query-engine": {
