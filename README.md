@@ -4,11 +4,11 @@ A static site in plain HTML, CSS and JavaScript. There is no build step and no l
 
 ## What is in it
 
-- **Point figure** (`points.js`, plain WebGL, no library): an eye made of points follows the pointer, then turns into a brain, a page of text and a chip as you scroll through the four fields. Behind the other sections it becomes a quiet backdrop, set per section in `BACKDROP` (`script.js`).
+- **Point figure** (`points.js`, plain WebGL, no library): an eye made of points follows the pointer, then turns into a brain, a page of text and a chip as you scroll through the four fields. Behind the other sections it becomes a dim backdrop (a trophy, a helix, a ship in a detection box, a tunnel, a network, a page), set per section in `BACKDROP` (`script.js`).
 - **Projects**: filter by field, then open one for the problem, approach, results and gallery.
 - **Publications** with copyable citations, and a **toolkit** that shows where each tool was used.
 - **Résumé builder** (`resume.js`): pick a role, preview it and download it.
-- Light and dark themes, phone layout, and support for reduced motion.
+- Dark theme, phone layout, and support for reduced motion.
 
 ---
 

@@ -25,7 +25,7 @@ const FIELDS = [
 ];
 /* The order of the projects grid: strongest results first, fields mixed. */
 const ORDER = ["cad-inspection", "liver-segmentation", "priorscope", "ship-detection", "edgepilot", "face-attendance", "hearthforge", "query-engine", "neuralflow", "heart-disease", "android-camera-isp", "fashion-genai"];
-const thumb = (id, small) => `public/projects/thumbs/${id}${small ? "-640" : ""}.webp`;
+const thumb = (id, small) => `public/projects/thumbs/${id}${small ? "-640" : ""}.webp?v=4`;
 const plain = (t) => esc(t).replace(/ — /g, ", ").replace(/ · /g, ", ");
 const span = (y) => esc(y.replace(/[–—]/, "to").replace(/(\d)to(\d)/, "$1 to $2"));
 const fieldOf = (cat) => FIELDS.find((f) => f.cat === cat);
@@ -39,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSkills();
   renderCerts();
   initResume();
-  initTheme();
   initRail();
   initTitle();
   initCardLight();
@@ -57,12 +56,12 @@ document.addEventListener("DOMContentLoaded", () => {
    ───────────────────────────────────────────────────────────── */
 const figure = { api: null, shown: true, focus: -1 };
 /* The quiet shape behind each of the other sections (numbers as in points.js) and how strongly it shows. */
-const BACKDROP = { recognition: [7, 0.95], experience: [6, 0.5], research: [5, 0.85], work: [8, 1], skills: [9, 0.6], resume: [5, 0.75], contact: [5, 0.75] };
+const BACKDROP = { recognition: [7, 0.3], experience: [6, 0.28], research: [5, 0.26], work: [8, 1], skills: [9, 0.32], resume: [10, 0.28], contact: [5, 0.6] };
 function syncFigure() {
   if (figure.api) figure.api.set({ focus: figure.focus, scroll: scrollY / innerHeight, visible: figure.shown && $("#case").hidden && $("#rb").hidden });
 }
 function initFigure() {
-  const box = $("#fig"), btn = $("#motion-btn");
+  const box = $("#fig");
   box.hidden = false;
   try {
     figure.api = startPoints($("#fig-canvas"), { still: reduceMotion });
@@ -71,14 +70,7 @@ function initFigure() {
     box.hidden = true;
     return;
   }
-  figure.api.theme(document.documentElement.dataset.theme);
   $("#fig-note").hidden = reduceMotion;
-  btn.addEventListener("click", () => {
-    const off = btn.getAttribute("aria-pressed") !== "true";
-    btn.setAttribute("aria-pressed", String(off));
-    btn.textContent = off ? "Play" : "Pause";
-    figure.api.set({ paused: off });
-  });
   syncFigure();
 }
 
@@ -184,8 +176,9 @@ function initScrollEffects() {
     const docH = document.documentElement.scrollHeight - vh;
     $("#rail-fill").style.setProperty("--p", clamp(y / docH).toFixed(4));
 
-    let cur = 0;
-    chapters.forEach((c, i) => { if (c.getBoundingClientRect().top <= vh * 0.45) cur = i; });
+    let cur = 0, next = 0; // next: the section coming into view, so its figure is ready when it arrives
+    let above = -vh; // where the section before starts; a short one keeps its figure while it is still being read
+    chapters.forEach((c, i) => { const top = c.getBoundingClientRect().top; if (top <= vh * 0.45) cur = i; if (top <= vh * 0.45 || (top <= vh && above < vh * -0.2)) next = i; above = top; });
     railLinks.forEach((a, i) => a.classList.toggle("is-active", i === cur));
 
     // Fields story progress
@@ -198,14 +191,16 @@ function initScrollEffects() {
     if (k !== active) { active = k; setActiveField(k < 0 ? (p < 0 ? 0 : FIELDS.length - 1) : k); }
 
     // The figure steps back when the story ends. On phones it also steps aside while the text passes over it.
-    const small = innerWidth < 761, [shape, strength] = BACKDROP[chapters[cur].id] || [0, 0.6], quiet = strength * (small ? 0.65 : 1);
+    const small = innerWidth < 761, [shape, strength] = BACKDROP[chapters[next].id] || [0, 0.6], picked = shape === 9 && $("#skills [aria-pressed='true']"), quiet = strength * (innerWidth <= 1100 ? 0.65 : 1) * (picked ? 0.3 : 1); // fainter behind an open list of projects
     let o = 1 - clamp((y - (fTop + run)) / (vh * 0.5)) * (1 - quiet);
     if (small && y < fTop) o = clamp(Math.abs(y / fTop - 0.5) * 5 - 1);
-    // Past the story it becomes a quiet backdrop. The eye returns at the end, where there is room for it.
+    // Past the story it becomes a quiet backdrop. The eye that opened the page also closes it.
     if (shape && p >= 1) {
-      const end = chapters[cur].id === "contact" && !small;
+      const end = chapters[next].id === "contact";
       figure.focus = end ? -1 : shape;
-      o = end ? 1 : quiet;
+      // It brightens as the last rows clear its place, which on phones is above the title.
+      if (end) o = Math.max(quiet, clamp((vh * (small ? 0.45 : 0.85) - chapters[next].getBoundingClientRect().top) / (vh * (small ? 0.35 : 0.6))));
+      else o = quiet;
     }
     figure.shown = o > 0.02;
     figEl.style.opacity = o.toFixed(3);
@@ -387,6 +382,7 @@ function renderSkills() {
   chips.forEach((chip) => chip.addEventListener("click", () => {
     const on = chip.getAttribute("aria-pressed") === "true";
     chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
+    dispatchEvent(new Event("scroll")); // the figure behind steps back or returns
     if (on) { usage.innerHTML = empty; return; }
     chip.setAttribute("aria-pressed", "true");
     const s = chip.dataset.skill, { projects, roles } = usesOf(s);
@@ -424,7 +420,7 @@ function initReveal() {
   if (reduceMotion || !("IntersectionObserver" in window)) { $$(".reveal").forEach((el) => el.classList.add("is-in")); return; }
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }), { rootMargin: "0px", threshold: 0.05 });
   $$(".reveal").forEach((el) => io.observe(el));
 }
 
@@ -553,32 +549,4 @@ function initClock() {
   const tick = () => (el.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date()));
   tick();
   setInterval(tick, 30000);
-}
-
-/* Dark / light switch. The new theme grows out of the toggle as a
-   circle where the browser supports view transitions. The choice is
-   remembered on this device. */
-function initTheme() {
-  const root = document.documentElement, btn = $("#theme-btn"), meta = $('meta[name="theme-color"]');
-  const sync = () => {
-    const dark = root.dataset.theme === "dark";
-    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    meta.content = dark ? "#08090B" : "#F4F5F2";
-    if (figure.api) figure.api.theme(root.dataset.theme);
-  };
-  sync();
-  btn.addEventListener("click", () => {
-    const swap = () => {
-      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-      try { localStorage.setItem("mode", root.dataset.theme); } catch (e) { /* private mode */ }
-      sync();
-    };
-    if (reduceMotion || !document.startViewTransition) return swap();
-    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(swap).ready.then(() => {
-      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-        { duration: 700, easing: "cubic-bezier(.16, 1, .3, 1)", pseudoElement: "::view-transition-new(root)" });
-    }).catch(() => {});
-  });
 }
