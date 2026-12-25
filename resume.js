@@ -497,7 +497,7 @@ function syncResume() {
   $("#rb-paper").innerHTML = resumeHTML(doc);
   $("#rb-dl-label").textContent = `Download ${f.label}`;
   $("#rb-note").textContent = `${f.note} File: ${fileBase(doc)}.${f.ext}`;
-  $("#rb-preview-label").textContent = `${doc.title} · preview`;
+  $("#rb-preview-label").textContent = `Preview: ${doc.title}`;
   fitPaper();
 }
 
@@ -515,6 +515,7 @@ function openResume(profileId) {
   rb.lastFocus = document.activeElement;
   const root = $("#rb");
   root.hidden = false;
+  syncFigure();
   root.classList.remove("is-closing");
   document.documentElement.style.overflow = "hidden";
   syncResume();
@@ -522,7 +523,7 @@ function openResume(profileId) {
 }
 function closeResume() {
   const root = $("#rb");
-  const done = () => { root.hidden = true; root.classList.remove("is-closing"); };
+  const done = () => { root.hidden = true; root.classList.remove("is-closing"); syncFigure(); };
   document.documentElement.style.overflow = "";
   if (reduceMotion) done(); else { root.classList.add("is-closing"); setTimeout(done, 300); }
   if (rb.lastFocus) rb.lastFocus.focus({ preventScroll: true });

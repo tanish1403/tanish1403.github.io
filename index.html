@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanish Jain · Machine learning engineer</title>
+  <title>Tanish Jain, machine learning engineer</title>
   <meta name="description" content="Tanish Jain is a machine learning engineer working across computer vision, medical AI, generative AI and LLM systems, and edge AI: five peer-reviewed papers, industry work at Samsung R&D, and local-first AI tools." />
-  <meta name="theme-color" content="#F4F5F2" />
-  <meta property="og:title" content="Tanish Jain · Machine learning engineer" />
+  <meta name="theme-color" content="#08090B" />
+  <meta property="og:title" content="Tanish Jain, machine learning engineer" />
   <meta property="og:description" content="Computer vision, medical AI, LLM systems and edge AI. Published at IEEE and Springer; previously at Samsung R&D." />
   <meta property="og:type" content="website" />
-  <script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='dark'?'dark':'light';})(document.documentElement);</script>
-  <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+  <script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('mode')}catch(e){}d.dataset.theme=t==='light'?'light':'dark';})(document.documentElement);</script>
+  <link rel="icon" href="public/favicon.svg?v=5" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" href="public/apple-touch-icon.png?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=102" />
+  <link rel="stylesheet" href="style.css?v=901" />
 </head>
 <body>
 
@@ -41,16 +42,15 @@
 
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- 3D latent space: fixed behind the intro and the fields story -->
-  <div class="space" id="space" aria-hidden="true"><canvas id="space-canvas"></canvas></div>
-  <div class="space-labels" id="space-labels"></div>
+  <!-- A cloud of points that becomes an eye, a brain, a page of text and a chip. Drawn by points.js -->
+  <div class="fig" id="fig" hidden><canvas id="fig-canvas" role="img" aria-label="Points of light in the shape of an eye that follows the pointer. It turns into a brain, a page of text and a chip as you scroll."></canvas></div>
 
   <header class="head" id="head">
-    <a class="mark" href="#top" aria-label="Tanish Jain, back to top"><img class="mark-glyph" src="public/favicon.svg" alt="" width="34" height="34" /><span class="mark-name">Tanish Jain</span></a>
+    <a class="mark" href="#top" aria-label="Tanish Jain, back to top"><img class="mark-glyph" src="public/favicon.svg?v=5" alt="" width="34" height="34" /><span class="mark-name">Tanish Jain</span></a>
     <div class="head-actions">
       <button class="icon-btn theme-btn" type="button" id="theme-btn" aria-label="Switch to light theme"><svg class="icon i-sun" aria-hidden="true"><use href="#i-sun" /></svg><svg class="icon i-moon" aria-hidden="true"><use href="#i-moon" /></svg></button>
       <button class="btn btn-quiet" type="button" data-rb-open><svg class="icon"><use href="#i-download" /></svg><span>Résumé</span></button>
-      <a class="btn btn-solid magnet" href="#contact"><span>Contact</span></a>
+      <a class="btn btn-solid" href="#contact"><span>Contact</span></a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="rail" aria-label="Open chapters"><i></i><i></i></button>
     </div>
   </header>
@@ -65,26 +65,25 @@
 
     <section class="chapter hero" id="top" data-chapter="Intro" aria-labelledby="hero-title">
       <div class="hero-inner">
-        <h1 class="hero-title" id="hero-title"><span class="ht-line">Tanish</span> <span class="ht-line">Jain</span></h1>
+        <h1 class="hero-title" id="hero-title" aria-label="Tanish Jain"><span class="ht-line">Tanish</span> <span class="ht-line">Jain</span></h1>
         <p class="hero-role">Machine learning engineer across computer vision, medical AI, LLM systems and edge inference.</p>
-        <p class="hero-lede">Five peer-reviewed papers at IEEE and Springer, a multimodal data-quality pipeline at Samsung R&amp;D, and local-first AI tools that run on a laptop. The figure beside this is a loss landscape of that work: one valley per field, one dip per project, and a descent path through them in the order they were built.</p>
+        <p class="hero-lede">Five peer-reviewed papers at IEEE and Springer, a multimodal data-quality pipeline at Samsung R&amp;D, and AI tools that run on a laptop.</p>
         <div class="hero-cta">
-          <a class="btn btn-solid btn-lg magnet" href="#fields"><span>Explore my work</span><svg class="icon"><use href="#i-arrow" /></svg></a>
+          <a class="btn btn-solid btn-lg" href="#work">See the projects</a>
+          <a class="link" href="https://github.com/tanish1403" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="link" href="https://www.linkedin.com/in/tanish-jain-72332a1b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-        <ul class="hero-proof" aria-label="Highlights">
-          <li><b data-count="5">5</b><span>peer-reviewed papers</span></li>
-          <li><b data-count="12">12</b><span>projects shipped</span></li>
-          <li><b data-count="4">4</b><span>AI/ML fields</span></li>
-          <li><b>Samsung</b><span>R&amp;D Institute India</span></li>
-        </ul>
       </div>
-      <p class="scroll-cue" aria-hidden="true"><span></span>Scroll to fly through the fields</p>
+      <div class="fig-note" id="fig-note" hidden>
+        <p class="fig-read">Move, drag or click the eye</p>
+        <button class="link" type="button" id="motion-btn" aria-pressed="false">Pause</button>
+      </div>
     </section>
 
     <section class="chapter fields" id="fields" data-chapter="Fields" aria-labelledby="fields-title">
       <div class="fields-pin">
         <div class="fields-copy">
-          <h2 class="kicker" id="fields-title">Four fields, one way of working</h2>
+          <h2 class="kicker" id="fields-title">What I work on</h2>
           <ol class="fields-index" id="fields-index"></ol>
           <div class="fields-stage" id="fields-stage"></div>
         </div>
@@ -95,7 +94,6 @@
       <div class="wrap">
         <header class="sec-head reveal">
           <h2 class="sec-title" id="recognition-title">Recognition</h2>
-          <p class="sec-note">Selections, a national hackathon final and a peer-reviewed publication record.</p>
         </header>
         <ul class="awards" id="awards"></ul>
       </div>
@@ -105,12 +103,18 @@
       <div class="wrap">
         <header class="sec-head reveal">
           <h2 class="sec-title" id="experience-title">Experience</h2>
-          <p class="sec-note">Industry, research and freelance work, 2023 to 2026.</p>
         </header>
-        <div class="timeline" id="timeline">
-          <span class="tl-track" aria-hidden="true"><span class="tl-fill" id="tl-fill"></span></span>
-          <ol id="tl-list"></ol>
-        </div>
+        <ol class="roles" id="tl-list"></ol>
+      </div>
+    </section>
+
+    <section class="chapter section" id="research" data-chapter="Publications" aria-labelledby="research-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <h2 class="sec-title" id="research-title">Publications</h2>
+        </header>
+        <div class="filters" id="paper-filters" role="group" aria-label="Filter papers"></div>
+        <ol class="papers" id="papers"></ol>
       </div>
     </section>
 
@@ -125,17 +129,6 @@
       </div>
     </section>
 
-    <section class="chapter section" id="research" data-chapter="Publications" aria-labelledby="research-title">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <h2 class="sec-title" id="research-title">Publications</h2>
-          <p class="sec-note">Peer-reviewed work at IEEE and Springer venues.</p>
-        </header>
-        <div class="filters" id="paper-filters" role="group" aria-label="Filter papers"></div>
-        <ol class="papers" id="papers"></ol>
-      </div>
-    </section>
-
     <section class="chapter section" id="skills" data-chapter="Toolkit" aria-labelledby="skills-title">
       <div class="wrap">
         <header class="sec-head reveal">
@@ -145,7 +138,7 @@
         <div class="skills-grid">
           <div class="skills" id="skill-groups"></div>
           <aside class="usage" id="usage" aria-live="polite">
-            <p class="usage-empty">Select a tool and the projects and roles that use it appear here.</p>
+            <p class="usage-empty">Nothing picked yet.</p>
           </aside>
         </div>
         <h3 class="subhead">Certifications</h3>
@@ -163,28 +156,21 @@
       </div>
     </section>
 
-    <section class="chapter section contact" id="contact" data-chapter="Contact" aria-labelledby="contact-title">
+    <section class="chapter contact" id="contact" data-chapter="Contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <h2 class="contact-title" id="contact-title">Get in touch</h2>
-            <p class="contact-lede">For questions about the papers, the projects or the code behind them, email is the quickest way to reach me.</p>
-          </div>
-          <div class="contact-foot">
-            <button class="mail" type="button" id="copy-email" data-copy="tanish.jain140301@gmail.com" aria-label="Copy email address tanish.jain140301@gmail.com">
-              <span>tanish.jain140301@gmail.com</span><svg class="icon"><use href="#i-copy" /></svg>
-            </button>
-            <ul class="socials">
-              <li><a href="https://github.com/tanish1403" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon"><use href="#i-github" /></svg></a></li>
-              <li><a href="https://www.linkedin.com/in/tanish-jain-72332a1b2/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin" /></svg></a></li>
-              <li><button type="button" data-rb-open aria-label="Get my résumé"><svg class="icon"><use href="#i-download" /></svg></button></li>
-            </ul>
-          </div>
-        </div>
+        <h2 class="contact-title" id="contact-title">Get in touch</h2>
+        <p class="contact-lede">For questions about the papers, the projects or the code behind them, email is the quickest way to reach me.</p>
+        <button class="mail" type="button" id="copy-email" data-copy="tanish.jain140301@gmail.com" aria-label="Copy email address tanish.jain140301@gmail.com">
+          <span>tanish.jain140301@gmail.com</span><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+        </button>
+        <ul class="contact-links">
+          <li><a class="link" href="https://github.com/tanish1403" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="link" href="https://www.linkedin.com/in/tanish-jain-72332a1b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><button class="link" type="button" data-rb-open>Résumé</button></li>
+        </ul>
         <footer class="foot">
           <span>© <span id="year">2026</span> Tanish Jain</span>
           <span>India, <span id="clock">--:--</span> IST</span>
-          <span>Hand-written HTML, CSS and JavaScript. The 3D space is drawn on a plain canvas.</span>
         </footer>
       </div>
     </section>
@@ -206,7 +192,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
     <button class="icon-btn lb-close" type="button" id="lb-close" aria-label="Close viewer"><svg class="icon"><use href="#i-close" /></svg></button>
     <button class="icon-btn lb-prev" type="button" id="lb-prev" aria-label="Previous image"><svg class="icon"><use href="#i-left" /></svg></button>
-    <img id="lb-img" src="" alt="" />
+    <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     <button class="icon-btn lb-next" type="button" id="lb-next" aria-label="Next image"><svg class="icon"><use href="#i-right" /></svg></button>
   </div>
 
@@ -235,8 +221,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=102"></script>
-  <script src="script.js?v=102"></script>
-  <script src="resume.js?v=102"></script>
+  <script src="data.js?v=901"></script>
+  <script src="points.js?v=901"></script>
+  <script src="script.js?v=901"></script>
+  <script src="resume.js?v=901"></script>
 </body>
 </html>

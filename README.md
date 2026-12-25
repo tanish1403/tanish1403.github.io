@@ -1,16 +1,14 @@
-# Tanish Jain — Personal Portfolio
+# Tanish Jain, personal portfolio
 
-A clean, professional, recruiter-friendly portfolio website built with **pure HTML + CSS + Vanilla JavaScript** — zero build step, zero dependencies, deployable anywhere for free.
+A static site in plain HTML, CSS and JavaScript. There is no build step and no library.
 
-## ✨ Features
+## What is in it
 
-- **Interactive terminal hero**: visitors can type `help`, `whoami`, `projects`, `open 3`, `metrics`, `papers`, `experience`, `skills`, `contact`, `resume`, `theme`, `clear` (history with ↑/↓, Tab completion). Plays a short intro until someone types.
-- **Reactive dot-grid background**: dots light up and move aside around the cursor, with data packets running along the grid.
-- **Design**: dark-first blue-black theme, electric blue for interaction, signal orange for numbers. Geist + Geist Mono. Wide 1360px layout with bento grids.
-- **About bento**: photo, statement, current role, education, clickable focus areas, scrolling tool strip, live IST clock in the hero
-- **Full-screen case studies**: Problem → Approach → Results → Gallery → Built with, sticky contents, reading progress, ← / → between projects
-- Experience tabs, searchable/filterable projects, papers with "Copy citation", skills → "where I used it", Ctrl K / ⌘K command palette
-- Light / dark theme with a circular reveal; fully responsive; respects `prefers-reduced-motion`
+- **Point figure** (`points.js`, plain WebGL, no library): an eye made of points follows the pointer, then turns into a brain, a page of text and a chip as you scroll through the four fields. Behind the other sections it becomes a quiet backdrop, set per section in `BACKDROP` (`script.js`).
+- **Projects**: filter by field, then open one for the problem, approach, results and gallery.
+- **Publications** with copyable citations, and a **toolkit** that shows where each tool was used.
+- **Résumé builder** (`resume.js`): pick a role, preview it and download it.
+- Light and dark themes, phone layout, and support for reduced motion.
 
 ---
 
@@ -55,7 +53,7 @@ npx serve .
 
 ## 📝 Customising Content
 
-All content lives in the **data arrays at the top of `script.js`**:
+All content lives in **`data.js`**. The order of the projects is set in `ORDER` at the top of `script.js`. Each project needs a thumbnail in `public/projects/thumbs/`: `<id>.webp` (1200 x 750) and `<id>-640.webp` (640 x 400).
 
 | Array | What it controls |
 |---|---|
@@ -65,8 +63,6 @@ All content lives in the **data arrays at the top of `script.js`**:
 | `SKILLS` | Skill badge groups |
 | `CERTS` | Certification cards |
 | `EXPERIENCE` | Experience timeline tabs |
-| `FEATURED` | Which 3 projects are shown large, and their lead image |
-| `NOW` | Phrases for the hero's "Currently working on" line |
 | `SKILL_ALIASES` | Extra terms used to match a skill to projects |
 
 Edit values there — no build, no JSX, changes take effect immediately on refresh.
@@ -90,7 +86,7 @@ public/
   resume.pdf       ← already present
 ```
 
-Image paths in `script.js` already point to `public/projects/<folder>/<file>`.
+Image paths in `data.js` already point to `public/projects/<folder>/<file>`.
 These are served directly by GitHub Pages since `public/` is just a regular folder in the repo root.
 
 
@@ -108,4 +104,4 @@ Place your resume PDF at **`resume.pdf`** in the root. The "Download Résumé" b
 - **CSS** — custom properties (CSS vars), dark mode, responsive grid
 - **Vanilla JavaScript** — dynamic rendering, modal system, filters
 - Inline SVG icon sprite
-- **Google Fonts**: Geist, Geist Mono
+- **Google Fonts**: Archivo, IBM Plex Sans

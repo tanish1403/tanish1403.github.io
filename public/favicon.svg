@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Tanish Jain</title>
-  <rect width="64" height="64" rx="15" fill="#15181C"/>
-  <g fill="none" stroke="#F4F2ED" stroke-width="6.5">
-    <path d="M12 19.5H48"/>
-    <path d="M23.5 19.5V48"/>
-    <path d="M40.5 19.5V37a9 9 0 0 1-9 9"/>
-  </g>
-  <circle cx="49" cy="46" r="4" fill="#1F5FD1"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>TJ</title><rect width="64" height="64" rx="12" fill="#1F5FD1"/><path fill="none" stroke="#fff" stroke-width="10" d="M8 17H38M23 17V39"/><path fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" d="M50 12V37Q50 50 37 50H12"/></svg>
